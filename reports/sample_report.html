@@ -1,0 +1,473 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Security Audit Report</title>
+
+    
+    
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 30px;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #17365d;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .metadata {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            line-height: 1.9;
+            border-left: 5px solid #2563eb;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            font-size: 32px;
+            margin: 5px 0;
+        }
+
+        .card p {
+            color: #64748b;
+            margin-bottom: 5px;
+        }
+
+        .score { color: #2563eb; }
+        .passed { color: #15803d; }
+        .failed { color: #dc2626; }
+        .review { color: #d97706; }
+
+        h2.section-title {
+            color: #17365d;
+            margin-bottom: 15px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 15px;
+            border: 1px solid #e2e8f0;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #17365d;
+            color: white;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        td:nth-child(2),
+        td:nth-child(3) {
+            white-space: nowrap;
+        }
+
+        .PASS { color: #15803d; font-weight: bold; }
+        .FAIL { color: #dc2626; font-weight: bold; }
+        .REVIEW { color: #d97706; font-weight: bold; }
+        .UNKNOWN { color: #64748b; font-weight: bold; }
+
+        .HIGH { color: #dc2626; }
+        .MEDIUM { color: #d97706; }
+        .LOW { color: #15803d; }
+
+        .severity {
+            font-weight: bold;
+        }
+
+        .details {
+            overflow-wrap: anywhere;
+            min-width: 180px;
+            max-width: 400px;
+        }
+
+        .ports-table {
+            width: 100%;
+            min-width: 0;
+            font-size: 13px;
+        }
+
+        .ports-table th,
+        .ports-table td {
+            padding: 9px;
+            border: 1px solid #ddd;
+            white-space: nowrap;
+        }
+
+        .footer {
+            text-align: center;
+            color: #64748b;
+            margin-top: 30px;
+            font-size: 13px;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 10px;
+            }
+
+            .card, .metadata, .table-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Linux Hardening & Compliance Report</h1>
+    <p class="subtitle">System Security Assessment Dashboard</p>
+
+    <div class="metadata">
+        <div><b>Machine:</b> MyLinuxVM</div>
+        <div><b>Operating System:</b> Linux-7.0.0-42-generic-x86_64-with-glibc2.43</div>
+        <div><b>Scan Date:</b> 2026-11-29 23:49:14</div>
+    </div>
+
+    <div class="summary">
+
+        <div class="card">
+            <h2 class="score">80%</h2>
+            <p>Security Score</p>
+        </div>
+
+        <div class="card">
+            <h2 class="passed">4</h2>
+            <p>Passed</p>
+        </div>
+
+        <div class="card">
+            <h2 class="failed">0</h2>
+            <p>Failed</p>
+        </div>
+
+        <div class="card">
+            <h2 class="review">1</h2>
+            <p>Needs Review</p>
+        </div>
+
+    </div>
+
+    <h2 class="section-title">Security Findings</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Security Check</th>
+                    <th>Status</th>
+                    <th>Severity</th>
+                    <th>Details</th>
+                    <th>Recommendation</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                
+                <tr>
+                    <td>SSH Root Login</td>
+
+                    <td class="PASS">
+                        PASS
+                    </td>
+
+                    <td class="severity HIGH">
+                        HIGH
+                    </td>
+
+                    <td class="details">
+                        
+                            Root SSH login disabled
+                        
+                    </td>
+
+                    <td>No action needed</td>
+                </tr>
+                
+                <tr>
+                    <td>Firewall Status</td>
+
+                    <td class="PASS">
+                        PASS
+                    </td>
+
+                    <td class="severity HIGH">
+                        HIGH
+                    </td>
+
+                    <td class="details">
+                        
+                            Firewall is active
+                        
+                    </td>
+
+                    <td>No action needed</td>
+                </tr>
+                
+                <tr>
+                    <td>Shadow File Permissions</td>
+
+                    <td class="PASS">
+                        PASS
+                    </td>
+
+                    <td class="severity HIGH">
+                        HIGH
+                    </td>
+
+                    <td class="details">
+                        
+                            Permissions: 0o640
+                        
+                    </td>
+
+                    <td>No action needed</td>
+                </tr>
+                
+                <tr>
+                    <td>SSH Password Authentication</td>
+
+                    <td class="PASS">
+                        PASS
+                    </td>
+
+                    <td class="severity MEDIUM">
+                        MEDIUM
+                    </td>
+
+                    <td class="details">
+                        
+                            Password authentication disabled
+                        
+                    </td>
+
+                    <td>No action needed</td>
+                </tr>
+                
+                <tr>
+                    <td>Open Network Ports</td>
+
+                    <td class="REVIEW">
+                        REVIEW
+                    </td>
+
+                    <td class="severity MEDIUM">
+                        MEDIUM
+                    </td>
+
+                    <td class="details">
+                        
+                            12 listening ports detected. See detailed port analysis below.
+                        
+                    </td>
+
+                    <td>Review services exposed on network interfaces and disable unnecessary services</td>
+                </tr>
+                
+            </tbody>
+        </table>
+    </div>
+
+    <div class="ports-section" style="margin-top: 30px;">
+        <h2>Network Port Analysis</h2>
+        
+            
+        
+            
+        
+            
+        
+            
+        
+            
+                <table class="ports-table">
+                    <thead>
+                        <tr>
+                            <th>Protocol</th>
+                            <th>IP Address</th>
+                            <th>Port</th>
+                            <th>State</th>
+                            <th>Process</th>
+                            <th>Exposure</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                        <tr>
+                            <td>UDP</td>
+                            <td>0.0.0.0</td>
+                            <td>5353</td>
+                            <td>UNCONN</td>
+                            <td>avahi-daemon</td>
+                            <td>All Interfaces</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>UDP</td>
+                            <td>127.0.0.54</td>
+                            <td>53</td>
+                            <td>UNCONN</td>
+                            <td>systemd-resolve</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>UDP</td>
+                            <td>127.0.0.53%lo</td>
+                            <td>53</td>
+                            <td>UNCONN</td>
+                            <td>systemd-resolve</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>UDP</td>
+                            <td>127.0.0.1</td>
+                            <td>323</td>
+                            <td>UNCONN</td>
+                            <td>chronyd</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>UDP</td>
+                            <td>[::]</td>
+                            <td>5353</td>
+                            <td>UNCONN</td>
+                            <td>avahi-daemon</td>
+                            <td>All Interfaces</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>UDP</td>
+                            <td>[::1]</td>
+                            <td>323</td>
+                            <td>UNCONN</td>
+                            <td>chronyd</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>TCP</td>
+                            <td>0.0.0.0</td>
+                            <td>22</td>
+                            <td>LISTEN</td>
+                            <td>sshd</td>
+                            <td>All Interfaces</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>TCP</td>
+                            <td>127.0.0.1</td>
+                            <td>631</td>
+                            <td>LISTEN</td>
+                            <td>cupsd</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>TCP</td>
+                            <td>127.0.0.53%lo</td>
+                            <td>53</td>
+                            <td>LISTEN</td>
+                            <td>systemd-resolve</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>TCP</td>
+                            <td>127.0.0.54</td>
+                            <td>53</td>
+                            <td>LISTEN</td>
+                            <td>systemd-resolve</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>TCP</td>
+                            <td>[::1]</td>
+                            <td>631</td>
+                            <td>LISTEN</td>
+                            <td>cupsd</td>
+                            <td>Localhost Only</td>
+                        </tr>
+                        
+                        <tr>
+                            <td>TCP</td>
+                            <td>[::]</td>
+                            <td>22</td>
+                            <td>LISTEN</td>
+                            <td>sshd</td>
+                            <td>All Interfaces</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            
+        
+    </div>
+
+    <div class="footer">
+        Generated by Linux Hardening and Compliance Checker
+        <br>
+        Automated Linux Security Assessment
+    </div>
+
+</div>
+</body>
+</html>
